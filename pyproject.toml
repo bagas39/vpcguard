@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vpcguard"
+version = "0.1.0"
+description = "Offline security auditor for Google Cloud VPC firewall rules and project IAM policies."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+vpcguard = "vpcguard.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,120 @@
+{
+  "bindings": [
+    {
+      "members": [
+        "user:student-04-3bed730fe147@qwiklabs.net"
+      ],
+      "role": "projects/qwiklabs-gcp-01-52df51c67e1c/roles/standaloneInstanceCreator"
+    },
+    {
+      "members": [
+        "serviceAccount:qwiklabs-gcp-01-52df51c67e1c@qwiklabs-gcp-01-52df51c67e1c.iam.gserviceaccount.com"
+      ],
+      "role": "roles/bigquery.admin"
+    },
+    {
+      "members": [
+        "user:student-04-3bed730fe147@qwiklabs.net"
+      ],
+      "role": "roles/cloudaicompanion.user"
+    },
+    {
+      "members": [
+        "serviceAccount:670355651046@cloudbuild.gserviceaccount.com"
+      ],
+      "role": "roles/cloudbuild.builds.builder"
+    },
+    {
+      "members": [
+        "serviceAccount:service-670355651046@gcp-sa-cloudbuild.iam.gserviceaccount.com"
+      ],
+      "role": "roles/cloudbuild.serviceAgent"
+    },
+    {
+      "members": [
+        "serviceAccount:670355651046@cloudservices.gserviceaccount.com"
+      ],
+      "role": "roles/compute.instanceGroupManagerServiceAgent"
+    },
+    {
+      "members": [
+        "user:student-04-3bed730fe147@qwiklabs.net"
+      ],
+      "role": "roles/compute.networkAdmin"
+    },
+    {
+      "members": [
+        "user:student-04-3bed730fe147@qwiklabs.net"
+      ],
+      "role": "roles/compute.networkUser"
+    },
+    {
+      "members": [
+        "user:student-04-3bed730fe147@qwiklabs.net"
+      ],
+      "role": "roles/compute.osLogin"
+    },
+    {
+      "members": [
+        "user:student-04-3bed730fe147@qwiklabs.net"
+      ],
+      "role": "roles/compute.securityAdmin"
+    },
+    {
+      "members": [
+        "serviceAccount:service-670355651046@compute-system.iam.gserviceaccount.com"
+      ],
+      "role": "roles/compute.serviceAgent"
+    },
+    {
+      "members": [
+        "serviceAccount:670355651046@cloudservices.gserviceaccount.com"
+      ],
+      "role": "roles/editor"
+    },
+    {
+      "members": [
+        "user:student-04-3bed730fe147@qwiklabs.net"
+      ],
+      "role": "roles/iap.tunnelResourceAccessor"
+    },
+    {
+      "members": [
+        "serviceAccount:admiral@qwiklabs-services-prod.iam.gserviceaccount.com",
+        "serviceAccount:qwiklabs-gcp-01-52df51c67e1c@qwiklabs-gcp-01-52df51c67e1c.iam.gserviceaccount.com"
+      ],
+      "role": "roles/owner"
+    },
+    {
+      "condition": {
+        "description": "Restrict student IAM modifications to curriculum roles only",
+        "expression": "api.getAttribute('iam.googleapis.com/modifiedGrantsByRole', []).hasOnly(['roles/compute.networkAdmin', 'roles/compute.securityAdmin'])",
+        "title": "allow_only_curriculum_roles"
+      },
+      "members": [
+        "user:student-04-3bed730fe147@qwiklabs.net"
+      ],
+      "role": "roles/resourcemanager.projectIamAdmin"
+    },
+    {
+      "members": [
+        "user:student-04-3bed730fe147@qwiklabs.net"
+      ],
+      "role": "roles/serviceusage.serviceUsageConsumer"
+    },
+    {
+      "members": [
+        "serviceAccount:qwiklabs-gcp-01-52df51c67e1c@qwiklabs-gcp-01-52df51c67e1c.iam.gserviceaccount.com"
+      ],
+      "role": "roles/storage.admin"
+    },
+    {
+      "members": [
+        "user:student-04-3bed730fe147@qwiklabs.net"
+      ],
+      "role": "roles/viewer"
+    }
+  ],
+  "etag": "BwZirLXdyak=",
+  "version": 3
+}

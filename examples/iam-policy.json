@@ -1,0 +1,33 @@
+{
+  "version": 3,
+  "etag": "BwYpExample123=",
+  "bindings": [
+    {
+      "role": "roles/editor",
+      "members": [
+        "serviceAccount:123456789012@cloudservices.gserviceaccount.com",
+        "serviceAccount:123456789012-compute@developer.gserviceaccount.com",
+        "serviceAccount:deploy-bot@sample-prod.iam.gserviceaccount.com"
+      ]
+    },
+    {
+      "role": "roles/compute.instanceAdmin.v1",
+      "members": [
+        "serviceAccount:ci-runner@sample-prod.iam.gserviceaccount.com"
+      ]
+    },
+    {
+      "role": "roles/iam.serviceAccountUser",
+      "members": [
+        "serviceAccount:ci-runner@sample-prod.iam.gserviceaccount.com"
+      ]
+    },
+    {
+      "role": "roles/owner",
+      "members": [
+        "user:admin1@example.com",
+        "user:personal.admin@gmail.com"
+      ]
+    }
+  ]
+}

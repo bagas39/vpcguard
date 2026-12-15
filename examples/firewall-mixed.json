@@ -1,0 +1,68 @@
+[
+  {
+    "name": "allow-iap-ssh",
+    "network": "https://www.googleapis.com/compute/v1/projects/sample-prod/global/networks/prod-vpc",
+    "direction": "INGRESS",
+    "priority": 1000,
+    "disabled": false,
+    "allowed": [
+      {
+        "IPProtocol": "tcp",
+        "ports": ["22"]
+      }
+    ],
+    "sourceRanges": ["35.235.240.0/20"],
+    "targetTags": ["bastion"],
+    "logConfig": {
+      "enable": true
+    }
+  },
+  {
+    "name": "allow-public-db-and-rdp",
+    "network": "https://www.googleapis.com/compute/v1/projects/sample-prod/global/networks/prod-vpc",
+    "direction": "INGRESS",
+    "priority": 1000,
+    "disabled": false,
+    "allowed": [
+      {
+        "IPProtocol": "tcp",
+        "ports": ["1433", "3389", "6379"]
+      }
+    ],
+    "sourceRanges": ["0.0.0.0/0"],
+    "logConfig": {
+      "enable": false
+    }
+  },
+  {
+    "name": "deny-redis-low-priority",
+    "network": "https://www.googleapis.com/compute/v1/projects/sample-prod/global/networks/prod-vpc",
+    "direction": "INGRESS",
+    "priority": 1200,
+    "disabled": false,
+    "denied": [
+      {
+        "IPProtocol": "tcp",
+        "ports": ["6379"]
+      }
+    ],
+    "sourceRanges": ["0.0.0.0/0"]
+  },
+  {
+    "name": "allow-lb-health-checks",
+    "network": "https://www.googleapis.com/compute/v1/projects/sample-prod/global/networks/prod-vpc",
+    "direction": "INGRESS",
+    "priority": 1000,
+    "disabled": false,
+    "allowed": [
+      {
+        "IPProtocol": "tcp",
+        "ports": ["8080"]
+      }
+    ],
+    "sourceRanges": ["130.211.0.0/22", "35.191.0.0/16"],
+    "logConfig": {
+      "enable": true
+    }
+  }
+]

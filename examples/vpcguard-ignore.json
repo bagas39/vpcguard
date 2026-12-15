@@ -1,0 +1,10 @@
+{
+  "waivers": [
+    {
+      "rule_id": "GCP-FW-006",
+      "resource": "prod-vpc/allow-public-db-and-rdp",
+      "reason": "Temporary exception while central firewall log sink is provisioned",
+      "expires_at": "2099-12-31"
+    }
+  ]
+}

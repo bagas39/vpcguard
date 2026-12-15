@@ -1,0 +1,44 @@
+{
+  "format_version": "1.2",
+  "resource_changes": [
+    {
+      "address": "google_compute_firewall.allow_web_edge",
+      "type": "google_compute_firewall",
+      "change": {
+        "actions": ["create"],
+        "after": {
+          "name": "allow-web-edge",
+          "network": "prod-vpc",
+          "direction": "INGRESS",
+          "priority": 1000,
+          "disabled": false,
+          "source_ranges": ["0.0.0.0/0"],
+          "target_tags": ["web-tier"],
+          "allow": [
+            {
+              "protocol": "tcp",
+              "ports": ["443"]
+            }
+          ],
+          "log_config": [
+            {
+              "metadata": "INCLUDE_ALL_METADATA"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "address": "google_project_iam_member.temp_ci",
+      "type": "google_project_iam_member",
+      "change": {
+        "actions": ["create"],
+        "after": {
+          "project": "sample-tf-proj",
+          "role": "roles/viewer",
+          "member": "serviceAccount:reader@sample-tf-proj.iam.gserviceaccount.com"
+        }
+      }
+    }
+  ]
+}

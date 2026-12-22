@@ -1,0 +1,30 @@
+name: Bug Report
+description: Report a bug in vpcguard parsing, firewall/IAM rule evaluation, waivers, or CLI output
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the expected vs actual finding, parser warning, or exit code.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Sanitized input and steps to reproduce
+      description: Paste a minimal sanitized JSON snippet (redact real project IDs, emails, and internal IPs) and the command used.
+      placeholder: |
+        1. Run `vpcguard scan sample.json --strict-schema`
+        2. Observe ...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version, vpcguard version, and input source (gcloud / REST API / terraform show -json).
+      placeholder: "Ubuntu 24.04 / Python 3.12 / vpcguard 0.1.0 / gcloud"
+    validations:
+      required: true

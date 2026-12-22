@@ -91,3 +91,7 @@ Use `--ignore-file .vpcguard-ignore.json` for documented temporary waivers with 
 ```bash
 PYTHONPATH=src python -m unittest discover -s tests -v
 ```
+
+## License
+
+MIT License. See [LICENSE](LICENSE).

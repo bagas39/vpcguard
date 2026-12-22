@@ -1,0 +1,19 @@
+name: Feature Request
+description: Suggest a new firewall/IAM audit rule, parser improvement, or output format feature
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or audit gap
+      description: Describe the GCP firewall or IAM configuration case that is missing or misclassified.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: How should vpcguard handle this while remaining offline and zero-dependency?
+    validations:
+      required: true
